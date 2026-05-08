@@ -109,36 +109,39 @@ export default function Hero() {
     // Premium emotion trigger animation: slow, elegant, slight blur reveal
     const lines = gsap.utils.toArray<HTMLElement>(".reveal-line");
     
-    gsap.set(lines, { y: 100, opacity: 0, filter: "blur(10px)" });
-    gsap.set(subheadRef.current, { y: 30, opacity: 0 });
-    gsap.set(buttonRef.current, { y: 30, opacity: 0 });
+    gsap.set(lines, { y: 80, opacity: 0, filter: "blur(12px)", rotationX: -20 });
+    gsap.set(subheadRef.current, { y: 40, opacity: 0, filter: "blur(8px)" });
+    gsap.set(buttonRef.current, { y: 30, opacity: 0, scale: 0.95 });
 
-    const tl = gsap.timeline({ delay: 0.5 });
+    const tl = gsap.timeline({ delay: 0.4 });
 
     tl.to(lines, {
       y: 0,
       opacity: 1,
       filter: "blur(0px)",
-      duration: 1.8,
-      stagger: 0.2,
+      rotationX: 0,
+      duration: 2.2,
+      stagger: 0.3,
       ease: "power4.out",
     })
     .to(subheadRef.current, {
       y: 0,
       opacity: 1,
-      duration: 1.5,
+      filter: "blur(0px)",
+      duration: 2,
       ease: "power3.out",
-    }, "-=1.2")
+    }, "-=1.6")
     .to(buttonRef.current, {
       y: 0,
       opacity: 1,
+      scale: 1,
       duration: 1.5,
       ease: "power3.out",
-    }, "-=1.2");
+    }, "-=1.4");
   }, []);
 
   return (
-    <section ref={containerRef} className="relative w-full h-screen overflow-hidden bg-foreground">
+    <section ref={containerRef} className="relative w-full h-screen overflow-hidden bg-foreground perspective-1000">
       {/* WebGL Background */}
       <div className="absolute inset-0 z-0">
         <Canvas camera={{ position: [0, 0, 1] }}>
@@ -150,36 +153,38 @@ export default function Hero() {
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 text-center pointer-events-none">
         <h1 
           ref={headlineRef} 
-          className="font-serif text-5xl md:text-7xl lg:text-8xl text-background leading-tight max-w-5xl tracking-wide"
+          className="font-serif text-5xl md:text-7xl lg:text-[7rem] text-background leading-[1.1] max-w-6xl tracking-tight"
+          style={{ transformStyle: "preserve-3d" }}
         >
-          <span className="block overflow-hidden pb-2">
-            <span className="reveal-line block">Design Your Dream Home.</span>
+          <span className="block overflow-hidden pb-4">
+            <span className="reveal-line block">Architecting Silence</span>
           </span>
-          <span className="block overflow-hidden pb-2">
-            <span className="reveal-line block text-accent italic">Feel The Luxury.</span>
+          <span className="block overflow-hidden pb-4">
+            <span className="reveal-line block text-accent italic font-light">&amp; Splendor.</span>
           </span>
         </h1>
         
         <p 
           ref={subheadRef}
-          className="mt-8 text-lg md:text-xl text-background/80 font-sans max-w-2xl font-light leading-relaxed"
+          className="mt-10 text-lg md:text-xl text-background/70 font-sans max-w-2xl font-light leading-relaxed tracking-wide"
         >
-          We create beautiful, premium interiors for modern homes and offices in Dhaka. Simple, elegant, and made just for you.
+          We sculpt space, light, and texture into visceral experiences. Exclusive interior design for the most discerning residences in Dhaka.
         </p>
 
         <button 
           ref={buttonRef}
-          className="mt-12 pointer-events-auto px-8 py-4 rounded-full border border-background/30 text-background hover:bg-background hover:text-foreground transition-all duration-500 tracking-widest uppercase text-sm font-sans"
+          className="mt-16 pointer-events-auto group relative px-10 py-5 rounded-full border border-background/20 text-background overflow-hidden transition-all duration-700 tracking-[0.2em] uppercase text-xs font-sans hover:border-background/60"
         >
-          View Our Work
+          <span className="relative z-10 transition-colors duration-500 group-hover:text-foreground">Experience Our Vision</span>
+          <div className="absolute inset-0 bg-background translate-y-[100%] rounded-full group-hover:translate-y-0 transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]" />
         </button>
       </div>
       
       {/* Grain Overlay */}
       <div 
-        className="absolute inset-0 z-20 pointer-events-none opacity-20"
+        className="absolute inset-0 z-20 pointer-events-none opacity-[0.15]"
         style={{
-          backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")',
+          backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E")',
         }}
       />
     </section>

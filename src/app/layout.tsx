@@ -16,8 +16,24 @@ const playfair = Playfair_Display({
 
 export const metadata: Metadata = {
   title: "Top Luxury Interior Design Firm Dhaka | Studio Name",
-  description: "Architecting Silence & Splendor. Premium interior design for Gulshan penthouses and Banani commercial spaces.",
-  keywords: ["Top Luxury Interior Design Firm Dhaka", "Gulshan Penthouse Architects", "Premium Office Interior Design Bangladesh", "High-End Home Decor Banani"],
+  description: "Studio Name is Dhaka's premier luxury interior design and architecture firm. We specialize in high-end penthouses in Gulshan, Banani, and bespoke commercial spaces across Bangladesh.",
+  keywords: ["Top Luxury Interior Design Firm Dhaka", "Gulshan Penthouse Architects", "Premium Office Interior Design Bangladesh", "High-End Home Decor Banani", "Best Interior Designer in Dhaka", "Luxury Architecture Bangladesh"],
+  openGraph: {
+    title: "Top Luxury Interior Design Firm Dhaka | Studio Name",
+    description: "Studio Name is Dhaka's premier luxury interior design and architecture firm. We specialize in high-end penthouses in Gulshan, Banani, and bespoke commercial spaces across Bangladesh.",
+    url: "https://studioname.com.bd",
+    siteName: "Studio Name",
+    locale: "en_BD",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Top Luxury Interior Design Firm Dhaka",
+    description: "Premium interior design for Gulshan penthouses and Banani commercial spaces.",
+  },
+  alternates: {
+    canonical: "https://studioname.com.bd",
+  }
 };
 
 export default function RootLayout({
@@ -36,10 +52,11 @@ export default function RootLayout({
               "@type": "InteriorDesign",
               "name": "Studio Name",
               "image": "https://example.com/logo.png",
-              "description": "Architecting Silence & Splendor. Premium interior design for Gulshan penthouses and Banani commercial spaces.",
+              "description": "Studio Name is Dhaka's premier luxury interior design and architecture firm. We specialize in high-end penthouses in Gulshan, Banani, and bespoke commercial spaces across Bangladesh.",
+              "url": "https://studioname.com.bd",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "Gulshan Avenue",
+                "streetAddress": "Gulshan Avenue, Gulshan 2",
                 "addressLocality": "Dhaka",
                 "postalCode": "1212",
                 "addressCountry": "BD"
@@ -50,7 +67,12 @@ export default function RootLayout({
                 "longitude": 90.4078
               },
               "telephone": "+8801234567890",
-              "priceRange": "$$$$"
+              "priceRange": "$$$$",
+              "areaServed": "Dhaka, Bangladesh",
+              "sameAs": [
+                "https://www.facebook.com/studionamebd",
+                "https://www.instagram.com/studionamebd"
+              ]
             })
           }}
         />
