@@ -98,38 +98,47 @@ const LiquidSilk = () => {
 };
 
 export default function Hero() {
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const subheadRef = useRef<HTMLParagraphElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!titleRef.current) return;
+    if (!headlineRef.current) return;
     
-    // Simple custom split text alternative for cinematic reveal
-    const text = "Architecting Silence & Splendor";
-    titleRef.current.innerHTML = "";
+    // Premium emotion trigger animation: slow, elegant, slight blur reveal
+    const lines = gsap.utils.toArray<HTMLElement>(".reveal-line");
     
-    const chars = text.split("").map((char) => {
-      const span = document.createElement("span");
-      span.innerText = char === " " ? "\\u00A0" : char;
-      span.style.opacity = "0";
-      span.style.display = "inline-block";
-      span.style.transform = "translateY(50px) rotate(-10deg)";
-      titleRef.current?.appendChild(span);
-      return span;
-    });
+    gsap.set(lines, { y: 100, opacity: 0, filter: "blur(10px)" });
+    gsap.set(subheadRef.current, { y: 30, opacity: 0 });
+    gsap.set(buttonRef.current, { y: 30, opacity: 0 });
 
-    gsap.to(chars, {
-      opacity: 1,
+    const tl = gsap.timeline({ delay: 0.5 });
+
+    tl.to(lines, {
       y: 0,
-      rotation: 0,
-      duration: 1.5,
-      stagger: 0.03,
+      opacity: 1,
+      filter: "blur(0px)",
+      duration: 1.8,
+      stagger: 0.2,
       ease: "power4.out",
-      delay: 0.5,
-    });
+    })
+    .to(subheadRef.current, {
+      y: 0,
+      opacity: 1,
+      duration: 1.5,
+      ease: "power3.out",
+    }, "-=1.2")
+    .to(buttonRef.current, {
+      y: 0,
+      opacity: 1,
+      duration: 1.5,
+      ease: "power3.out",
+    }, "-=1.2");
   }, []);
 
   return (
-    <section className="relative w-full h-screen overflow-hidden bg-foreground">
+    <section ref={containerRef} className="relative w-full h-screen overflow-hidden bg-foreground">
       {/* WebGL Background */}
       <div className="absolute inset-0 z-0">
         <Canvas camera={{ position: [0, 0, 1] }}>
@@ -140,14 +149,30 @@ export default function Hero() {
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 text-center pointer-events-none">
         <h1 
-          ref={titleRef} 
-          className="font-serif text-5xl md:text-7xl lg:text-9xl text-background leading-tight max-w-5xl"
+          ref={headlineRef} 
+          className="font-serif text-5xl md:text-7xl lg:text-8xl text-background leading-tight max-w-5xl tracking-wide"
         >
-          {/* Text injected via GSAP */}
+          <span className="block overflow-hidden pb-2">
+            <span className="reveal-line block">Design Your Dream Home.</span>
+          </span>
+          <span className="block overflow-hidden pb-2">
+            <span className="reveal-line block text-accent italic">Feel The Luxury.</span>
+          </span>
         </h1>
-        <p className="mt-8 text-lg text-background/70 font-sans tracking-widest uppercase">
-          Dhaka Luxury Market
+        
+        <p 
+          ref={subheadRef}
+          className="mt-8 text-lg md:text-xl text-background/80 font-sans max-w-2xl font-light leading-relaxed"
+        >
+          We create beautiful, premium interiors for modern homes and offices in Dhaka. Simple, elegant, and made just for you.
         </p>
+
+        <button 
+          ref={buttonRef}
+          className="mt-12 pointer-events-auto px-8 py-4 rounded-full border border-background/30 text-background hover:bg-background hover:text-foreground transition-all duration-500 tracking-widest uppercase text-sm font-sans"
+        >
+          View Our Work
+        </button>
       </div>
       
       {/* Grain Overlay */}
