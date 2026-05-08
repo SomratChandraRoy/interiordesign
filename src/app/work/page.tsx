@@ -16,7 +16,7 @@ export default function WorkPage() {
         <div className="max-w-3xl mb-24">
           <h1 className="text-5xl md:text-8xl font-serif mb-8">The Work</h1>
           <p className="text-xl md:text-2xl font-sans text-gray-600 leading-relaxed">
-            We don't just design spaces; we architect silence and splendor. Our turnkey solutions handle everything from structural modifications to the final placement of curated art pieces.
+            We don&apos;t just design spaces; we architect silence and splendor. Our turnkey solutions handle everything from structural modifications to the final placement of curated art pieces.
           </p>
         </div>
 
@@ -32,7 +32,7 @@ export default function WorkPage() {
             <div>
               <span className="text-accent text-sm font-sans tracking-widest uppercase mb-4 block">Phase 2</span>
               <h3 className="text-2xl font-serif mb-4">Material Selection</h3>
-              <p className="text-gray-600">Sourcing imported Italian marble, custom-milled oak, and bespoke lighting fixtures to achieve the 'Tactile Minimalism' aesthetic.</p>
+              <p className="text-gray-600">Sourcing imported Italian marble, custom-milled oak, and bespoke lighting fixtures to achieve the &apos;Tactile Minimalism&apos; aesthetic.</p>
             </div>
             <div>
               <span className="text-accent text-sm font-sans tracking-widest uppercase mb-4 block">Phase 3</span>

@@ -52,7 +52,7 @@ const fragmentShader = `
 const LiquidSilk = () => {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const [mouse, setMouse] = useState(new THREE.Vector2(0.5, 0.5));
+  const [mouse] = useState(new THREE.Vector2(0.5, 0.5));
   const targetMouse = useRef(new THREE.Vector2(0.5, 0.5));
 
   useEffect(() => {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
@@ -23,15 +23,15 @@ export default function DiscoveryWizard() {
     register,
     handleSubmit,
     setValue,
-    watch,
+    control,
     formState: { errors, isValid },
   } = useForm<FormData>({
     resolver: zodResolver(formSchema),
     mode: "onChange",
   });
 
-  const projectType = watch("projectType");
-  const area = watch("area");
+  const projectType = useWatch({ control, name: "projectType" });
+  const area = useWatch({ control, name: "area" });
 
   const onSubmit = (data: FormData) => {
     // WhatsApp API Bridge
@@ -115,7 +115,7 @@ export default function DiscoveryWizard() {
                     key={item.value}
                     type="button"
                     onClick={() => {
-                      setValue("area", item.value as any, { shouldValidate: true });
+                      setValue("area", item.value as "1500-3000" | "3000-5000" | "5000+", { shouldValidate: true });
                       setTimeout(nextStep, 300);
                     }}
                     className={`p-6 border rounded-xl text-left transition-all duration-300 ${

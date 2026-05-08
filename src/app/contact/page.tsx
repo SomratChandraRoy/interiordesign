@@ -13,7 +13,7 @@ export default function ContactPage() {
         
         {/* Contact Info */}
         <div>
-          <h1 className="text-5xl md:text-7xl font-serif mb-8">Let's Talk</h1>
+          <h1 className="text-5xl md:text-7xl font-serif mb-8">Let&apos;s Talk</h1>
           <p className="text-xl font-sans text-gray-600 mb-16 max-w-md">
             Our Dhaka studio selectively takes on projects that align with our ethos of tactile minimalism and understated luxury.
           </p>

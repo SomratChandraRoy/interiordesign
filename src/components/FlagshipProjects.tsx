@@ -4,7 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import Image from "next/link"; // We will use simple divs to represent images for this demo, or next/image with placeholders
+// We will use simple divs to represent images for this demo
 
 gsap.registerPlugin(ScrollTrigger);
 
